@@ -1,5 +1,3 @@
-Segment tree beats
- · CPP
 /*
  * =====================================================================
  *   SEGMENT TREE BEATS  --  beginner-friendly template
