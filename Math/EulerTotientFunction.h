@@ -55,3 +55,50 @@ void totient() {
         }
     }
 }
+
+
+// Computing the summatory Totient for very large N (Du Jiao Sieve)
+// sum_phi(i), i from 1 to N, N up to 1e12
+
+const int MOD = 1e9 + 7;
+const int LIM = 1e6;
+
+vector<int> phi(LIM + 1);
+vector<int> pref(LIM + 1);
+
+unordered_map<long long, int> dp;
+
+void init() {
+    iota(phi.begin(), phi.end(), 0);
+
+    for (int p = 2; p <= LIM; p++) {
+        if (phi[p] == p) {
+            for (int j = p; j <= LIM; j += p)
+                phi[j] -= phi[j] / p;
+        }
+    }
+
+    for (int i = 1; i <= LIM; i++)
+        pref[i] = (pref[i - 1] + phi[i]) % MOD;
+}
+
+int sumPhi(long long n) {
+    if (n <= LIM)
+        return pref[n];
+
+    if (dp.count(n))
+        return dp[n];
+
+    long long ans = n % MOD * ((n + 1) % MOD) % MOD;
+    ans = ans * ((MOD + 1) / 2) % MOD;
+
+    for (long long l = 2, r; l <= n; l = r + 1) {
+        long long q = n / l;
+        r = n / q;
+
+        ans -= (r - l + 1) % MOD * sumPhi(q) % MOD;
+        ans = (ans + MOD) % MOD;
+    }
+
+    return dp[n] = ans;
+}
