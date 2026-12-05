@@ -44,4 +44,16 @@ public:
 			if (dist & (1 << i)) node = lca[i][node];
 		return node;
 	}
+
+	int get_LCA_rooted(int u, int v, int r) {
+		int lca_uv = get_LCA(u, v);
+		int lca_ur = get_LCA(u, r);
+		int lca_vr = get_LCA(v, r);
+
+		// The LCA in the new root is the one with the maximum depth in the original tree
+		int ans = lca_uv;
+		if (depth[lca_ur] > depth[ans]) ans = lca_ur;
+		if (depth[lca_vr] > depth[ans]) ans = lca_vr;
+		return ans;
+	}
 };
