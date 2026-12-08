@@ -24,7 +24,6 @@ ll sumPower(ll x, ll y) {
 	return sumPower(x, y - 1) + power(x, y);
 }
 
-
 // return sum of divisors for all number from 1 to n
 //O(n)
 ll sumRangeDivisors(int n) {
@@ -48,7 +47,6 @@ ll sumRangeDivisors(ll x) {
 /*
  * sum of q^0 + q^1 + q^2 ... q^INF = 1/q if (0<q<1)
  */
-
 
 /*
  sum numbers to the power of 2 from 1 to n = (n * (n + 1) * (2n + 1) / 6)

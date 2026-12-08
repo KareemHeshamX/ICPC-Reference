@@ -11,7 +11,7 @@ struct SuffixArray {
         {
             vector<pair<int, int>> temp;
             for (int i = 0; i < sz(s); i++) temp.emplace_back(s[i], i);
-            ranges::sort(temp);
+            sort(temp.begin(), temp.end());
             for (int i = 0; i < sz(s); i++) suf[i] = temp[i].second;
             order[suf[0]] = 0;
             for (int i = 1; i < sz(s); i++)
