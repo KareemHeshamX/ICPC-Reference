@@ -16,7 +16,7 @@ struct edge {
 vector<edge> edgeList;
 //O(V*E)
 void bellmanford(int n, int src, int dest = -1) {
-	vector<int> dis(n + 1, oo), prev(n + 1, -1);
+	vector<int> dis(n + 1, oo), prv(n + 1, -1);
 	dis[src] = 0;
 	bool negativeCycle = false;
 	int last = -1, tmp = n;
@@ -25,7 +25,7 @@ void bellmanford(int n, int src, int dest = -1) {
 		for (edge e : edgeList)
 			if (dis[e.to] > dis[e.from] + e.weight) {
 				dis[e.to] = dis[e.from] + e.weight;
-				prev[e.to] = e.from;
+				prv[e.to] = e.from;
 				last = e.to;
 			}
 		if (last == -1)
@@ -35,16 +35,16 @@ void bellmanford(int n, int src, int dest = -1) {
 	}
 	if (last != -1) {
 		for (int i = 0; i < n; i++)
-			last = prev[last];
+			last = prv[last];
 		vector<int> cycle;
-		for (int cur = last; cur != last || cycle.size() > 1; cur = prev[cur])
+		for (int cur = last; cur != last || cycle.empty(); cur = prv[cur])
 			cycle.push_back(cur);
 		reverse(cycle.begin(), cycle.end());
 	}
 	vector<int> path;
 	while (dest != -1) {
 		path.push_back(dest);
-		dest = prev[dest];
+		dest = prv[dest];
 	}
 	reverse(path.begin(), path.end());
 }
